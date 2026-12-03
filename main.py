@@ -8,6 +8,8 @@ no randomness, no clock -- the output bytes never change.
 
 import os
 
+DEFAULT_OUTPUT_DIR = "/output"
+
 JOKE = (
     "I asked IT for a second monitor and they gave me a mirror, "
     "so now I can watch myself slowly lose the will to work."
@@ -15,7 +17,7 @@ JOKE = (
 
 
 def main() -> None:
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", DEFAULT_OUTPUT_DIR)
     # The grader creates /output itself (mode 0755, owned by the grader).
     # Never chmod the output directory: as uid 65534 we do not own it and
     # chmod fails with EPERM. Only create it when it is missing.
